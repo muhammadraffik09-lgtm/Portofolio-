@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raka Pratama — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="flex justify-between items-center px-5 md:px-10 py-5 border-b" style="border-color:var(--line)">
+  <a href="#top" class="mono font-bold">raka<span class="acc">@</span>dev</a>
+  <nav class="flex gap-5 mono text-sm">
+    <a href="#proyek" class="hover:text-[var(--acc)]">proyek</a>
+    <a href="#terminal" class="hover:text-[var(--acc)]">terminal</a>
+    <a href="#kontak" class="hover:text-[var(--acc)]">kontak</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="px-5 md:px-10 pt-10 md:pt-16 pb-14 grid grid-cols-12 gap-y-8">
+  <div class="col-span-12 md:col-span-10">
+    <p class="mono text-sm mut mb-4">$ whoami</p>
+    <h1 class="font-bold tracking-tighter leading-[.88]" style="font-size:clamp(3.8rem,15vw,13rem)">Raka</h1>
+    <h1 class="font-bold tracking-tighter leading-[.88] md:ml-[14vw]" style="font-size:clamp(3.8rem,15vw,13rem)">Pratama<span class="cur"></span></h1>
+  </div>
+  <div class="col-span-12 md:col-span-4 md:col-start-9 md:self-end">
+    <p class="mono font-semibold">Software Engineer · Frontend &amp; Cloud</p>
+    <p class="mt-2 leading-relaxed text-[15px] mut">Saya membangun aplikasi web yang cepat, mudah dirawat, dan nyaman dipakai, dari desain API sampai deployment di cloud.</p>
+    <p class="mt-5 flex items-center gap-3 text-sm font-medium mono"><span class="pulse"></span>Tersedia untuk proyek Q1 2027</p>
+  </div>
+</section>
+
+<!-- PROYEK -->
+<section id="proyek" class="px-5 md:px-10 py-12 rule">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8">
+    <h2 class="font-bold tracking-tighter text-5xl md:text-7xl leading-none">Proyek</h2>
+    <div id="filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori">
+      <button class="chip" data-f="all" aria-pressed="true">semua</button>
+      <button class="chip" data-f="Web App" aria-pressed="false">web app</button>
+      <button class="chip" data-f="Backend" aria-pressed="false">backend</button>
+      <button class="chip" data-f="Open Source" aria-pressed="false">open source</button>
+    </div>
+  </div>
+  <div id="list" class="border-t" style="border-color:var(--line)"></div>
+</section>
+
+<!-- TERMINAL PLAYGROUND -->
+<section id="terminal" class="px-5 md:px-10 py-12 rule">
+  <h2 class="font-bold tracking-tighter text-5xl md:text-7xl leading-none">Terminal</h2>
+  <p class="mt-3 max-w-md text-[15px] mut">Coba ketik <span class="mono acc">help</span>. Perintah <span class="mono acc">theme</span> mengganti warna aksen seluruh halaman.</p>
+  <div id="term" class="mt-8 max-w-3xl" onclick="document.getElementById('cmd').focus()" aria-label="Terminal interaktif">
+    <div id="out"></div>
+    <div class="flex gap-2"><span class="acc">raka@dev:~$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Ketik perintah"></div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="px-5 md:px-10 py-16 rule">
+  <h2 class="font-bold tracking-tighter leading-[.9]" style="font-size:clamp(2.8rem,8vw,7rem)">Punya proyek?<br><span class="mut">Ayo diskusi.</span></h2>
+  <div class="mt-8 flex flex-wrap gap-4">
+    <!-- GANTI: alamat email Anda -->
+    <button id="copy" class="btn solid" data-email="halo@rakapratama.dev">Salin email</button>
+    <a class="btn" href="https://cv.rakapratama.dev/raka-cv.pdf" target="_blank" rel="noopener">Unduh CV ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="px-5 md:px-10 py-6 rule flex flex-col md:flex-row gap-3 md:justify-between text-sm mono">
+  <p class="mut">© 2026 Raka Pratama. Dibuat di Jakarta.</p>
+  <ul class="flex flex-wrap gap-5">
+    <!-- GANTI: tautan sosial media Anda -->
+    <li><a class="hover:text-[var(--acc)] underline underline-offset-4" href="https://github.com/rakapratama" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a class="hover:text-[var(--acc)] underline underline-offset-4" href="https://linkedin.com/in/rakapratama" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a class="hover:text-[var(--acc)] underline underline-offset-4" href="https://x.com/rakapratama" target="_blank" rel="noopener">X</a></li>
+  </ul>
+</footer>
+
+<div id="float"></div><div id="scrim"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Detail proyek"></aside>
+<div id="toast" role="status" aria-live="polite">Email tersalin!</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
